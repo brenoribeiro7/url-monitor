@@ -7,10 +7,10 @@ from contextlib import contextmanager
 from sqlalchemy import Connection, create_engine, pool
 
 from alembic import context
-from url_monitor.database import Base
+from url_monitor import models
 
 config = context.config
-target_metadata = Base.metadata
+target_metadata = models.Base.metadata
 
 
 def database_url() -> str:

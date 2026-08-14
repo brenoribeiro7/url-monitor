@@ -1,14 +1,12 @@
 # URL Monitor
 
 API pequena para cadastrar URLs públicas e acompanhar sua disponibilidade. Este
-repositório contém somente a foundation técnica inicial; o domínio de monitors e
-checks será implementado em uma etapa posterior.
+repositório contém a API funcional do URL Monitor v1.
 
 ## Escopo do v1
 
-O v1 terá cadastro de monitors HTTP(S), execução de checks e consulta de histórico
-recente. O bootstrap atual oferece apenas a aplicação, persistência e migrations
-preparadas, além do endpoint de saúde.
+O v1 oferece criação, listagem, consulta e exclusão de monitors HTTP(S), execução
+manual de checks e consulta do histórico persistido, além do endpoint de saúde.
 
 ## Stack
 
@@ -26,6 +24,7 @@ Instale o `uv` 0.12.4. O próprio `uv` pode obter a versão exigida do Python:
 ```bash
 uv python install 3.14.7
 uv sync --locked --all-groups
+uv run alembic upgrade head
 ```
 
 ## Execução
@@ -58,8 +57,6 @@ uv run alembic current
 uv run alembic check
 ```
 
-Nenhuma migration é necessária enquanto o metadata não possuir models.
-
 ## Testes e lint
 
 ```bash
@@ -71,5 +68,5 @@ uv run ruff format --check .
 ## Limites do v1
 
 O v1 não inclui autenticação, frontend, scheduler distribuído, workers, Redis,
-Celery, PostgreSQL ou observabilidade avançada. Checks futuros aceitarão somente
-HTTP(S) público e incluirão mitigação de SSRF antes de realizar conexões externas.
+Celery, PostgreSQL ou observabilidade avançada. Checks aceitam somente HTTP(S)
+público e validam todos os endereços resolvidos antes da conexão para mitigar SSRF.
